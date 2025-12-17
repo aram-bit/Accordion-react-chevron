@@ -1,3 +1,4 @@
+import { ChevronDownIcon } from "@heroicons/react/16/solid";
 import React, { useState } from "react";
 
 function Accordion() {
@@ -42,6 +43,7 @@ function AccordionItem({ item, setOpen, open }) {
     <div className={`accordion-item ${isOpen ? "accordion__expanded" : ""}`}>
       <div className="accordion-item__header" onClick={() => setOpen(item.id)}>
         {item.header}
+        <ChevronDownIcon className="accordion-item__chevron" />
       </div>
       <div className="accordion-item__content">{item.content}</div>
     </div>
