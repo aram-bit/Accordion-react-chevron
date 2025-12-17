@@ -26,26 +26,38 @@ function Accordion() {
     <div className="accordion">
       {data.map((item) => (
         <AccordionItem
-          item={item}
+          id={item.id}
           setOpen={setOpen}
           key={item.id}
           open={open}
-        />
+          header={item.header}
+        >
+          {item.content}
+        </AccordionItem>
       ))}
+      <AccordionItem
+        setOpen={setOpen}
+        open={open}
+        id="4"
+        header="Additional Question"
+      >
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+        <h1>Ask Question</h1>
+      </AccordionItem>
     </div>
   );
 }
 
 export default Accordion;
-function AccordionItem({ item, setOpen, open }) {
-  const isOpen = open === item.id;
+function AccordionItem({ id, setOpen, open, children, header }) {
+  const isOpen = open === id;
   return (
     <div className={`accordion-item ${isOpen ? "accordion__expanded" : ""}`}>
-      <div className="accordion-item__header" onClick={() => setOpen(item.id)}>
-        {item.header}
+      <div className="accordion-item__header" onClick={() => setOpen(id)}>
+        {header}
         <ChevronDownIcon className="accordion-item__chevron" />
       </div>
-      <div className="accordion-item__content">{item.content}</div>
+      <div className="accordion-item__content">{children}</div>
     </div>
   );
 }
