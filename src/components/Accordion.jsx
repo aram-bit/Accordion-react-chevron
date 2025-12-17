@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 function Accordion() {
   const data = [
@@ -20,20 +20,29 @@ function Accordion() {
         "State is an object that holds data that may change over the lifetime of a component.",
     },
   ];
+  const [open, setOpen] = useState(null);
   return (
     <div className="accordion">
       {data.map((item) => (
-        <AccordionItem item={item} />
+        <AccordionItem
+          item={item}
+          setOpen={setOpen}
+          key={item.id}
+          open={open}
+        />
       ))}
     </div>
   );
 }
 
 export default Accordion;
-function AccordionItem({ item }) {
+function AccordionItem({ item, setOpen, open }) {
+  const isOpen = open === item.id;
   return (
-    <div key={item.id} className="accordion-item">
-      <div className="accordion-item__header">{item.header}</div>
+    <div className={`accordion-item ${isOpen ? "accordion__expanded" : ""}`}>
+      <div className="accordion-item__header" onClick={() => setOpen(item.id)}>
+        {item.header}
+      </div>
       <div className="accordion-item__content">{item.content}</div>
     </div>
   );
